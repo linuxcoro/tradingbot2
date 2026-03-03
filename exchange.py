@@ -306,8 +306,12 @@ class ExchangeClient:
             # Configurar leverage
             self.set_leverage(symbol, leverage)
             
-            # Redondear cantidad a 3 decimales (Binance futures estándar)
-            quantity = round(quantity, 3)
+            # Redondear cantidad de forma segura
+            # Usar 4 decimales como máximo estándar para Binance Futures
+            quantity = round(quantity, 4)
+            # Si la cantidad es muy pequeña, usar 1 decimal
+            if quantity < 1:
+                quantity = round(quantity, 1)
             
             # Log de la orden
             log_debug(f"Enviando orden {side} para {symbol}: {quantity} @ leverage {leverage}x")
