@@ -306,6 +306,12 @@ class ExchangeClient:
             # Configurar leverage
             self.set_leverage(symbol, leverage)
             
+            # Redondear cantidad a 3 decimales (Binance futures estándar)
+            quantity = round(quantity, 3)
+            
+            # Log de la orden
+            log_debug(f"Enviando orden {side} para {symbol}: {quantity} @ leverage {leverage}x")
+            
             # Colocar orden
             params = {
                 'symbol': symbol,

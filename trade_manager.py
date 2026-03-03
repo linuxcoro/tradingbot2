@@ -102,6 +102,22 @@ class TradeManager:
             else:
                 pnl_at_tp = (entry_price - tp_price) * quantity
             
+            # ENVIAR ORDEN A BINANCE
+            order_side = "BUY" if signal == "long" else "SELL"
+            order_result = self.exchange.place_order(
+                symbol, 
+                order_side, 
+                quantity,
+                leverage=self.config.LEVERAGE
+            )
+            
+            # Si la orden falló, no registrar posición
+            if order_result is None:
+                return {
+                    'status': 'failed',
+                    'reason': f'Order placement failed for {symbol}'
+                }
+            
             # Log de apertura
             log_position_opened(
                 symbol, signal, entry_price, quantity,
@@ -124,7 +140,8 @@ class TradeManager:
                 'pattern_analysis_at_entry': pattern_analysis,
                 'status': 'open',
                 'pnl': 0,
-                'pnl_percent': 0
+                'pnl_percent': 0,
+                'order_id': order_result.get('orderId', None)
             }
             
             return {
@@ -137,7 +154,8 @@ class TradeManager:
                 'tp_price': tp_price,
                 'sl_percent': sl_percent * 100,
                 'tp_percent': tp_percent * 100,
-                'pnl_at_tp': pnl_at_tp
+                'pnl_at_tp': pnl_at_tp,
+                'order_id': order_result.get('orderId', None)
             }
             
         except Exception as e:
