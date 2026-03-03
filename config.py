@@ -22,7 +22,7 @@ MOMENTUM_PERIOD = 10
 
 # ============= PARÁMETROS DE TRADING =============
 LEVERAGE = 30
-TRADE_SIZE_USDT = 0.30  # Tamaño fijo por operación
+TRADE_SIZE_USDT = 10.0  # Tamaño fijo por operación (aumentado de $0.30 para cumplir notional mínimo)
 TP_PERCENT = 0.15  # Take Profit 15%
 
 # SL Dinámico basado en volatilidad percentiles
